@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Proposal 💘</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 25px;
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    h1 {
+      color: #e63946;
+      margin-bottom: 15px;
+      font-size: 1.6rem;
+    }
+
+    p {
+      color: #333;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .section {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .section strong {
+      color: #e63946;
+    }
+
+    ul {
+      margin: 6px 0 0 18px;
+      padding: 0;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      position: relative;
+      height: 70px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: absolute;
+      transition: 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #e63946;
+      color: #fff;
+      left: 15%;
+    }
+
+    #noBtn {
+      background: #999;
+      color: #fff;
+      right: 15%;
+    }
+
+    .result {
+      display: none;
+    }
+
+    .hearts {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div class="container" id="main">
+  <h1>🩺 Valentine Proposal – MBBS Edition 💘</h1>
+
+  <div class="section"><strong>Candidate:</strong> Namira Baby ❤️</div>
+  <div class="section"><strong>Examiner:</strong> My Heart</div>
+
+  <div class="section">
+    <strong>Diagnosis:</strong><br>
+    H/o Irreversible attraction, chronic & progressive.<br>
+    H/o cuteness like assorted brownies, sudden in onset, gradual progression.
+  </div>
+
+  <div class="section">
+    <strong>Etiology:</strong><br>
+    Namira’s smile, voice, and presence.
+  </div>
+
+  <div class="section">
+    <strong>Investigations:</strong>
+    <ul>
+      <li>ECG → Persistent tachycardia on seeing Namira</li>
+      <li>MRI Brain → Namira occupies all cognitive areas</li>
+      <li>Echo → Ejection fraction of love: 100%</li>
+      <li>Labs → Dopamine & serotonin ↑↑</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <strong>Differential Diagnosis:</strong><br>
+    ❌ Infatuation<br>
+    ❌ Temporary crush<br>
+    ✅ True love (most likely)
+  </div>
+
+  <div class="section">
+    <strong>Management Plan:</strong>
+    <ul>
+      <li>Daily doses of care</li>
+      <li>Lifelong emotional support</li>
+      <li>Emergency hugs</li>
+      <li>Regular laughter therapy</li>
+      <li>If SpO₂ &lt; 110%, administer immediate kissy 😘</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <strong>Prognosis:</strong><br>
+    Excellent with Namira.<br>
+    Poor without Namira.
+  </div>
+
+  <div class="section">
+    <strong>Consent:</strong><br>
+    ☐ Yes ☐ Definitely Yes
+  </div>
+
+  <p><strong>👉 Namira, will you be my Valentine and partner in this lifelong case? ❤️</strong></p>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 😅</button>
+  </div>
+</div>
+
+<div class="container result" id="result">
+  <h1>💖 I knew you’d say YES 💖</h1>
+  <p>
+    Case closed 🩺❤️<br><br>
+    Prognosis: Excellent.<br>
+    Treatment: Us, together.<br><br>
+    Thank you for making my heart pass this exam with distinction 💕
+  </p>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const main = document.getElementById("main");
+  const result = document.getElementById("result");
+
+  function moveNoButton() {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 40 - 20;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  noBtn.addEventListener("mouseover", moveNoButton);
+  noBtn.addEventListener("touchstart", moveNoButton);
+
+  yesBtn.addEventListener("click", () => {
+    main.style.display = "none";
+    result.style.display = "block";
+  });
+
+  const heartsContainer = document.querySelector(".hearts");
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(createHeart, 350);
+</script>
+
+</body>
+</html>
